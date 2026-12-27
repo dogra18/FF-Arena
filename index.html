@@ -3,23 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FF ARENA</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090d18;color:white;font-family:Arial}
 header{background:#151d30;padding:20px;text-align:center;border-bottom:2px solid orange}
 h1{color:orange;margin:0}
-main{padding:16px;max-width:500px;margin:auto}
+main{padding:15px;max-width:520px;margin:auto}
 .card{background:#172238;padding:18px;border-radius:14px;margin:15px 0}
 h2{color:#ffb52e}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #45536b;border-radius:8px;background:#0c1424;color:white}
-button{width:100%;padding:14px;background:#ff9d00;border:0;border-radius:8px;font-weight:bold;margin-top:10px}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #45536b;border-radius:8px;background:#0c1424;color:white}
+button{width:100%;padding:13px;background:#ff9d00;border:0;border-radius:8px;font-weight:bold;margin-top:10px}
 nav{display:flex;gap:7px;flex-wrap:wrap}
 nav button{flex:1;min-width:90px}
 .hidden{display:none}
 .stat{display:flex;justify-content:space-between;padding:8px 0}
 .value{color:#ffb52e}
+.small{color:#aab5c8;font-size:13px}
 </style>
 </head>
 <body>
@@ -31,16 +32,8 @@ nav button{flex:1;min-width:90px}
 <section class="card" id="login">
 <h2>Player Login</h2>
 <input id="mobile" type="tel" maxlength="10" placeholder="Enter 10 digit mobile number">
-<button onclick="sendOTP()">Continue</button>
-<p id="msg"></p>
-</section>
-
-<section class="card hidden" id="otp">
-<h2>OTP Verification</h2>
-<p>Enter the OTP sent to your mobile.</p>
-<input id="code" maxlength="6" placeholder="Enter OTP">
-<button onclick="verifyOTP()">Verify OTP</button>
-<p id="otpmsg"></p>
+<button onclick="playerLogin()">Continue</button>
+<p id="msg" class="small">Demo login. Real OTP is not connected.</p>
 </section>
 
 <section id="dashboard" class="hidden">
@@ -48,8 +41,8 @@ nav button{flex:1;min-width:90px}
 <h2>Welcome to FF ARENA</h2>
 <nav>
 <button onclick="show('tournament')">Tournament</button>
+<button onclick="show('squad')">Squad</button>
 <button onclick="show('leaderboard')">Leaderboard</button>
-<button onclick="logout()">Logout</button>
 </nav>
 </div>
 
@@ -57,35 +50,65 @@ nav button{flex:1;min-width:90px}
 <h2>🏆 Tournament</h2>
 <div class="stat"><span>Entry Fee</span><b class="value">₹0</b></div>
 <div class="stat"><span>Prize Pool</span><b class="value">₹50</b></div>
-<div class="stat"><span>Mode</span><b class="value">Squad</b></div>
-<button onclick="alert('Registration will open when tournament is announced.')">Join Tournament</button>
+<div class="stat"><span>Mode</span><b class="value">Squad (4 Players)</b></div>
+<button onclick="show('squad')">Register Squad</button>
+</div>
+
+<div class="card" id="squad">
+<h2>👥 Squad Registration</h2>
+<input id="captain" placeholder="Captain Name">
+<input id="p2" placeholder="Player 2 Name">
+<input id="p3" placeholder="Player 3 Name">
+<input id="p4" placeholder="Player 4 Name">
+<button onclick="registerSquad()">Submit Squad</button>
+<p id="smsg"></p>
 </div>
 
 <div class="card" id="leaderboard">
 <h2>🥇 Leaderboard</h2>
-<p>1st Place - 12 Points</p>
-<p>2nd Place - 9 Points</p>
-<p>Per Kill - 1 Point</p>
-<p>Highest total points wins!</p>
+<div id="ranking">No teams registered yet.</div>
+<p class="small">1st Place: 12 Points | 2nd Place: 9 Points | Per Kill: 1 Point</p>
+</div>
+
+<div class="card">
+<button onclick="logout()">Logout</button>
 </div>
 </section>
 </main>
+
 <script>
-let generatedOTP="";
-function sendOTP(){
-let m=document.getElementById('mobile').value;
-if(!/^[6-9]\d{9}$/.test(m)){
-document.getElementById('msg').innerText="Enter a valid Indian mobile number.";
+let squads=[];
+
+function playerLogin(){
+let m=document.getElementById('mobile').value.trim();
+if(!/^[6-9][0-9]{9}$/.test(m)){
+document.getElementById('msg').innerText="Enter a valid 10 digit mobile number.";
 return;
 }
-document.getElementById('msg').innerText="OTP service is not connected yet. Real OTP verification requires secure authentication setup.";
+document.getElementById('login').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
 }
-function verifyOTP(){
-document.getElementById('otpmsg').innerText="Real OTP verification is not configured yet.";
-}
+
 function show(id){
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
+
+function registerSquad(){
+let names=['captain','p2','p3','p4'].map(id=>document.getElementById(id).value.trim());
+if(names.some(n=>!n)){
+document.getElementById('smsg').innerText="Please fill all four player names.";
+return;
+}
+if(squads.some(s=>s.names[0].toLowerCase()===names[0].toLowerCase())){
+document.getElementById('smsg').innerText="Captain already registered.";
+return;
+}
+squads.push({names:names,points:0});
+document.getElementById('smsg').innerText="Squad registered successfully!";
+document.getElementById('ranking').innerHTML=squads.map((s,i)=>
+"<p>"+(i+1)+". "+s.names[0]+" - "+s.points+" Points</p>").join("");
+}
+
 function logout(){
 document.getElementById('dashboard').classList.add('hidden');
 document.getElementById('login').classList.remove('hidden');
@@ -93,5 +116,3 @@ document.getElementById('login').classList.remove('hidden');
 </script>
 </body>
 </html>
-
-
