@@ -138,7 +138,8 @@ function renderAdmin() {
   squads.forEach((team, i) => {
     html += `
       <div style="background:#292929;padding:12px;margin:10px 0;border-radius:8px;">
-        <b>${team.captain} की टीम</b><br>
+        <b>Team Players</b><br>
+${team.names.map(name => `<div>${name}</div>`).join("")}
         Placement:
         <select id="place${i}">
           <option value="0">Other</option>
@@ -176,7 +177,8 @@ function renderLeaderboard() {
 
   ranking.innerHTML = sorted.map((team, i) => `
     <div style="padding:12px;margin:8px;background:#292929;color:white;border-radius:8px;">
-      <b>${i + 1}. ${team.captain}</b>
+     <b>${i + 1}. Team Players</b><br>
+${team.names.map(name => `<div>${name}</div>`).join("")}
       <span style="float:right">${team.points || 0} Points</span>
       <br>Kills: ${team.kills || 0}
     </div>
