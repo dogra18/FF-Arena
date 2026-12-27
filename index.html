@@ -186,5 +186,50 @@ ${team.names.map(name => `<div>${name}</div>`).join("")}
 }
   renderLeaderboard();
 </script>
+  <!-- TOURNAMENT MANAGEMENT -->
+<div style="background:#171717;color:white;padding:15px;margin:15px;border-radius:12px;">
+  <h2>Tournament Management</h2>
+
+  <label>Tournament Name</label>
+  <input id="tName" value="FF ARENA Tournament">
+
+  <label>Match Date</label>
+  <input id="tDate" type="date">
+
+  <label>Match Time</label>
+  <input id="tTime" type="time">
+
+  <label>Maximum Teams</label>
+  <input id="maxTeams" type="number" min="1" value="12">
+
+  <label>Status</label>
+  <select id="tStatus">
+    <option>Upcoming</option>
+    <option>Live</option>
+    <option>Completed</option>
+  </select>
+
+  <button onclick="saveTournament()">Save Tournament</button>
+  <p id="tMsg"></p>
+</div>
+
+<script>
+function saveTournament() {
+  const name = document.getElementById("tName").value.trim();
+  const date = document.getElementById("tDate").value;
+  const time = document.getElementById("tTime").value;
+  const max = Number(document.getElementById("maxTeams").value);
+  const status = document.getElementById("tStatus").value;
+
+  if (!name || !date || !time || max < 1) {
+    document.getElementById("tMsg").innerText = "Please fill all details.";
+    return;
+  }
+
+  document.getElementById("tMsg").innerText =
+    "Tournament saved (Demo): " + name + " | " +
+    date + " | " + time + " | Max Teams: " + max + " | " + status;
+}
+</script>
 </body>
 </html>
