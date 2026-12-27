@@ -114,5 +114,55 @@ document.getElementById('dashboard').classList.add('hidden');
 document.getElementById('login').classList.remove('hidden');
 }
 </script>
+  <!-- FF ARENA DEMO ADMIN PANEL -->
+<div style="padding:15px;background:#171717;color:white;border-radius:12px;margin:15px;">
+  <button onclick="openAdmin()" style="padding:12px;background:#ff9800;border:0;border-radius:8px;">
+    Admin Panel
+  </button>
+
+  <div id="adminPanel" style="display:none;margin-top:15px;">
+    <h2>FF ARENA ADMIN</h2>
+    <div id="adminTeams"></div>
+  </div>
+</div>
+
+<script>
+function openAdmin() {
+  document.getElementById("adminPanel").style.display = "block";
+  renderAdmin();
+}
+
+function renderAdmin() {
+  let html = "";
+
+  squads.forEach((team, i) => {
+    html += `
+      <div style="background:#292929;padding:12px;margin:10px 0;border-radius:8px;">
+        <b>${team.captain} की टीम</b><br>
+        Placement:
+        <select id="place${i}">
+          <option value="0">Other</option>
+          <option value="12">1st - 12 points</option>
+          <option value="9">2nd - 9 points</option>
+        </select><br><br>
+        Kills:
+        <input type="number" min="0" id="kills${i}" value="0">
+        <button onclick="saveScore(${i})">Save Score</button>
+        <p id="score${i}">Points: ${team.points || 0}</p>
+      </div>`;
+  });
+
+  document.getElementById("adminTeams").innerHTML =
+    html || "No teams registered yet.";
+}
+
+function saveScore(i) {
+  let place = Number(document.getElementById("place" + i).value);
+  let kills = Math.max(0, Number(document.getElementById("kills" + i).value));
+  squads[i].points = place + kills;
+  document.getElementById("score" + i).innerText =
+    "Points: " + squads[i].points;
+}
+</script>
 </body>
 </html>
