@@ -159,10 +159,30 @@ function renderAdmin() {
 function saveScore(i) {
   let place = Number(document.getElementById("place" + i).value);
   let kills = Math.max(0, Number(document.getElementById("kills" + i).value));
+
   squads[i].points = place + kills;
-  document.getElementById("score" + i).innerText =
-    "Points: " + squads[i].points;
+  squads[i].kills = kills;
+
+  renderAdmin();
+  renderLeaderboard();
 }
+
+function renderLeaderboard() {
+  let ranking = document.getElementById("ranking");
+
+  let sorted = [...squads].sort(
+    (a, b) => (b.points || 0) - (a.points || 0)
+  );
+
+  ranking.innerHTML = sorted.map((team, i) => `
+    <div style="padding:12px;margin:8px;background:#292929;color:white;border-radius:8px;">
+      <b>${i + 1}. ${team.captain}</b>
+      <span style="float:right">${team.points || 0} Points</span>
+      <br>Kills: ${team.kills || 0}
+    </div>
+  `).join("");
+}
+  renderLeaderboard();
 </script>
 </body>
 </html>
