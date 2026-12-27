@@ -7,46 +7,91 @@
 <title>FF ARENA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
-header{background:#151d30;padding:22px;text-align:center;border-bottom:2px solid #ff9d00}
-h1{color:#ff9d00;margin:0}
-.subtitle{color:#aaa}
-.container{padding:18px}
+body{margin:0;background:#090d18;color:white;font-family:Arial}
+header{background:#151d30;padding:20px;text-align:center;border-bottom:2px solid orange}
+h1{color:orange;margin:0}
+main{padding:16px;max-width:500px;margin:auto}
 .card{background:#172238;padding:18px;border-radius:14px;margin:15px 0}
 h2{color:#ffb52e}
-button{background:#ff9d00;color:#111;border:0;padding:13px;border-radius:9px;font-weight:bold;width:100%;margin-top:12px}
-.stat{display:flex;justify-content:space-between;margin:12px 0}
-.value{color:#ffb52e;font-weight:bold}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #45536b;border-radius:8px;background:#0c1424;color:white}
+button{width:100%;padding:14px;background:#ff9d00;border:0;border-radius:8px;font-weight:bold;margin-top:10px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{flex:1;min-width:90px}
+.hidden{display:none}
+.stat{display:flex;justify-content:space-between;padding:8px 0}
+.value{color:#ffb52e}
 </style>
 </head>
 <body>
 <header>
-<h1>FF ARENA</h1>
-<p class="subtitle">FREE FIRE TOURNAMENT</p>
+<h1>🔥 FF ARENA</h1>
+<p>FREE FIRE TOURNAMENT</p>
 </header>
-<div class="container">
+<main>
+<section class="card" id="login">
+<h2>Player Login</h2>
+<input id="mobile" type="tel" maxlength="10" placeholder="Enter 10 digit mobile number">
+<button onclick="sendOTP()">Continue</button>
+<p id="msg"></p>
+</section>
+
+<section class="card hidden" id="otp">
+<h2>OTP Verification</h2>
+<p>Enter the OTP sent to your mobile.</p>
+<input id="code" maxlength="6" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+<p id="otpmsg"></p>
+</section>
+
+<section id="dashboard" class="hidden">
 <div class="card">
+<h2>Welcome to FF ARENA</h2>
+<nav>
+<button onclick="show('tournament')">Tournament</button>
+<button onclick="show('leaderboard')">Leaderboard</button>
+<button onclick="logout()">Logout</button>
+</nav>
+</div>
+
+<div class="card" id="tournament">
 <h2>🏆 Tournament</h2>
-<div class="stat"><span>Entry Fee</span><span class="value">₹0</span></div>
-<div class="stat"><span>Prize Pool</span><span class="value">₹50</span></div>
-<div class="stat"><span>Mode</span><span class="value">Squad</span></div>
-<button onclick="alert('Tournament registration coming soon!')">REGISTER NOW</button>
+<div class="stat"><span>Entry Fee</span><b class="value">₹0</b></div>
+<div class="stat"><span>Prize Pool</span><b class="value">₹50</b></div>
+<div class="stat"><span>Mode</span><b class="value">Squad</b></div>
+<button onclick="alert('Registration will open when tournament is announced.')">Join Tournament</button>
 </div>
-<div class="card">
-<h2>📊 POINT SYSTEM</h2>
-<div class="stat"><span>1st Place</span><span class="value">12 Points</span></div>
-<div class="stat"><span>2nd Place</span><span class="value">9 Points</span></div>
-<div class="stat"><span>Per Kill</span><span class="value">1 Point</span></div>
+
+<div class="card" id="leaderboard">
+<h2>🥇 Leaderboard</h2>
+<p>1st Place - 12 Points</p>
+<p>2nd Place - 9 Points</p>
+<p>Per Kill - 1 Point</p>
+<p>Highest total points wins!</p>
 </div>
-<div class="card">
-<h2>🥇 WINNER</h2>
-<p>Highest total points will win the tournament!</p>
-</div>
-<div class="card">
-<h2>📱 FF ARENA</h2>
-<p>Free Fire Tournament Platform</p>
-</div>
-</div>
+</section>
+</main>
+<script>
+let generatedOTP="";
+function sendOTP(){
+let m=document.getElementById('mobile').value;
+if(!/^[6-9]\d{9}$/.test(m)){
+document.getElementById('msg').innerText="Enter a valid Indian mobile number.";
+return;
+}
+document.getElementById('msg').innerText="OTP service is not connected yet. Real OTP verification requires secure authentication setup.";
+}
+function verifyOTP(){
+document.getElementById('otpmsg').innerText="Real OTP verification is not configured yet.";
+}
+function show(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function logout(){
+document.getElementById('dashboard').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+}
+</script>
 </body>
 </html>
+
 
